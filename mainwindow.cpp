@@ -22,6 +22,7 @@
 #include "demos/containers/widget.h"
 #include "demos/containers/groupbox.h"
 #include "demos/containers/tabwidget.h"
+#include "demos/containers/stackwidget.h"
 
 #include <QHBoxLayout>
 #include <QListWidget>
@@ -81,6 +82,7 @@ MainWindow::MainWindow(QWidget *parent)
     addDemo("QWidget", new Widget(this));
     addDemo("QGroupBox", new GroupBox(this));
     addDemo("QTabWidget", new TabWidget(this));
+    addDemo("QStackedWidget", new StackWidget(this));
 
     listWidget->setCurrentRow(0);
 }

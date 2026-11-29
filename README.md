@@ -37,7 +37,7 @@ CMake Tools 的配置预设和构建预设均建议选择 `qt6-local`。
 - `demos/inputs/`：QComboBox、QLineEdit、QSpinBox、QTextEdit、QPlainTextEdit；后续的输入控件也放这里，新增方法见 [目录说明](demos/inputs/README.md)。
 - `demos/layouts/`：QVBoxLayout、QHBoxLayout、QGridLayout、QFormLayout，练习纵向/横向排列、网格定位与跨列、表单换行、控件伸缩及输入回显；新增方法见 [目录说明](demos/layouts/README.md)。
 - `demos/display/`：QLabel、QProgressBar、QGraphicsView、QFrame，练习文字与图片显示、模拟进度、图形交互、带边框容器与水平分隔线；新增方法见 [目录说明](demos/display/README.md)。
-- `demos/containers/`：QWidget、QGroupBox、QTabWidget，练习参数区域整体启用或禁用、独立单选分组、可勾选分组框与选项卡分页；新增方法见 [目录说明](demos/containers/README.md)。
+- `demos/containers/`：QWidget、QGroupBox、QTabWidget、QStackedWidget，练习参数区域整体启用或禁用、独立单选分组、可勾选分组框、选项卡分页与列表导航切换页面；新增方法见 [目录说明](demos/containers/README.md)。
 
 各示例保持独立的 `.h/.cpp`，构建文件中显式列出源码，主窗口通过 `addDemo()` 注册页面。历史学习日志中的 `demos/xxx` 路径现已迁移为 `demos/buttons/xxx`。
 
@@ -69,3 +69,4 @@ CMake Tools 的配置预设和构建预设均建议选择 `qt6-local`。
 - [QWidget：参数区域整体启用与禁用](docs/2026-11-28-21-QWidget参数区域启用与禁用.md)
 - [QGroupBox：独立单选分组与可勾选配置区域](docs/2026-11-29-22-QGroupBox单选分组与整体禁用.md)
 - [QTabWidget：选项卡配置与当前页回显](docs/2026-11-29-23-QTabWidget选项卡与页面切换.md)
+- [QStackedWidget：导航列表切换概览与参数页](docs/2026-11-29-24-QStackedWidget导航与页面切换.md)
