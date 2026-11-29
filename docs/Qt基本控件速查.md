@@ -123,7 +123,7 @@
 | ✅ QFrame | ★★ | 带边框的容器，已在 `demos/display/` 完成独立练习 | 用 StyledPanel 包住内容，用 HLine 分隔上下区域 | `setFrameShape()`、`setFrameShadow()` |
 | ✅ QSplitter | ★★ | 分割器，中间可拖动 | 左右或上下分栏，让用户调整比例 | `addWidget()`、`setSizes()` |
 | ✅ QToolBox | ★ | 抽屉式折叠面板 | 类似旧版 QQ 的好友分组 | `addItem()` |
-| ✅ QDockWidget | ★★ | 可停靠、可浮动的面板 | IDE 风格的侧边栏，只能用在 QMainWindow 里 | `addDockWidget()` |
+| ✅ QDockWidget | ★★ | 可停靠、可浮动的面板，已在 `demos/containers/` 完成独立练习 | 在 QMainWindow 中放置只读日志面板，拖动停靠并通过按钮切换显示 | `setWidget()`、`setAllowedAreas()`、`addDockWidget()`、`toggleViewAction()` |
 | ✅ QMdiArea | ★ | 多文档区域 | 一个窗口里开多个子窗口 | `addSubWindow()` |
 
 **QTabWidget 和 QStackedWidget 的区别**：前者自带选项卡标签；后者只管页面切换，由你用列表、按钮等任何方式控制。
@@ -194,7 +194,7 @@ Qt 已经做好的标准弹窗，一行代码就能用。
 | 输入 | ✅ QLineEdit、✅ QComboBox、✅ QSpinBox、✅ QTextEdit、✅ QPlainTextEdit（含本地文件读取/只读切换练习） |
 | 显示 | ✅ QLabel（已完成可复制文字/色块图片切换练习）、✅ QProgressBar（已完成模拟进度/忙碌模式/重新开始练习）；扩展练习：✅ QGraphicsView（已完成图形选择/拖动/缩放练习） |
 | 布局 | ✅ QVBoxLayout（已完成纵向排列/伸缩练习）、✅ QHBoxLayout（已完成横向排列/输入回显练习）、✅ QGridLayout（已完成网格定位/跨列练习）、✅ QFormLayout（已完成参数表单/换行练习） |
-| 容器 | ✅ QGroupBox（已完成独立单选分组/整体禁用练习）、✅ QTabWidget（已完成配置分页/当前页回显练习）、✅ QStackedWidget（已完成列表导航/页面切换练习）；补充练习：✅ QWidget（已完成参数区域整体启用/禁用练习）、✅ QFrame（已完成带边框容器/水平分隔线练习） |
+| 容器 | ✅ QGroupBox（已完成独立单选分组/整体禁用练习）、✅ QTabWidget（已完成配置分页/当前页回显练习）、✅ QStackedWidget（已完成列表导航/页面切换练习）；补充练习：✅ QWidget（已完成参数区域整体启用/禁用练习）、✅ QFrame（已完成带边框容器/水平分隔线练习）、✅ QDockWidget（已完成日志面板停靠/显示切换练习） |
 | 数据 | ✅ QListWidget、✅ QTableWidget、✅ QTreeWidget |
 | 窗口 | ✅ QMainWindow、✅ QAction、✅ QMessageBox、✅ QFileDialog |
 
@@ -212,6 +212,6 @@ Qt 已经做好的标准弹窗，一行代码就能用。
 4. **数据类**：QListWidget → QTableWidget → QTreeWidget，再比较三种 Model/View。
 5. **对话框**：QMessageBox → QInputDialog → QDialog → QFileDialog，再学习颜色、字体和进度对话框。
 6. **窗口命令**：QAction → 菜单 → 工具栏 → 状态栏 → QMainWindow。
-7. **按需扩展**：其余输入、显示控件、QDockWidget、QMdiArea、QToolBox；QGraphicsView 已完成基础练习，后续可尝试图形分组和场景坐标转换。
+7. **按需扩展**：其余输入、显示控件、QMdiArea、QToolBox；QDockWidget 已完成日志面板停靠/显示切换练习，后续可尝试保存和恢复停靠布局；QGraphicsView 已完成基础练习，后续可尝试图形分组和场景坐标转换。
 
 原有 `demos/` 是你的练习记录；新 `examples/` 是完整参考库，建议边练习边写自己的开发记录。目标板上的字体、浮动窗口、对话框和剪贴板效果需要单独验证。

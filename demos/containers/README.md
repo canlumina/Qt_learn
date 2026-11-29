@@ -8,6 +8,7 @@
 - `groupbox.h / .cpp`：QGroupBox，采样方式和高级配置各含一组独立互斥的单选按钮；取消高级配置标题旁的勾选会禁用该组，重新勾选后保留原有选项。见 [开发记录](../../docs/2026-11-29-22-QGroupBox单选分组与整体禁用.md)。
 - `tabwidget.h / .cpp`：QTabWidget，将设备名称和采样次数放入“连接”“采样”两个选项卡，切换时回显当前页名称并保留输入。见 [开发记录](../../docs/2026-11-29-23-QTabWidget选项卡与页面切换.md)。
 - `stackwidget.h / .cpp`：QStackedWidget，左侧列表切换右侧“概览”“参数”页面，默认选中概览，来回切换时保留参数页中的名称输入。见 [开发记录](../../docs/2026-11-29-24-QStackedWidget导航与页面切换.md)。
+- `dockwidget.h / .cpp`：QDockWidget，在页面中嵌入 QMainWindow，提供只读日志面板，支持停靠、浮动，以及关闭后用按钮恢复显示。见 [开发记录](../../docs/2026-11-29-25-QDockWidget停靠与显示切换.md)。
 
 新增练习时：
 
@@ -16,4 +17,4 @@
 3. 在 `mainwindow.cpp` 中包含头文件并调用 `addDemo()` 注册页面。
 4. 维护开发记录、根目录 README 和 `docs/Qt基本控件速查.md`，已有 ✅ 不重复标记。
 
-QWidget、QGroupBox、QTabWidget、QStackedWidget 已完成独立练习；QFrame 的边框容器练习位于 `demos/display/`。下一项建议实现 QScrollArea，练习内容超出窗口时滚动及内容随窗口调整大小，再学习 QSplitter 的可拖动分栏。参考教程见 [容器示例与完整代码](../../docs/examples/containers.md)。
+QWidget、QGroupBox、QTabWidget、QStackedWidget、QDockWidget 已完成独立练习；QFrame 的边框容器练习位于 `demos/display/`。下一项建议实现 QScrollArea，练习内容超出窗口时滚动及内容随窗口调整大小，再学习 QSplitter 的可拖动分栏。QDockWidget 后续可练习保存和恢复主窗口的停靠布局。参考教程见 [容器示例与完整代码](../../docs/examples/containers.md)。

@@ -96,6 +96,8 @@ add_executable(learn
     demos/containers/tabwidget.h
     demos/containers/stackwidget.cpp
     demos/containers/stackwidget.h
+    demos/containers/dockwidget.cpp
+    demos/containers/dockwidget.h
 )
 
 target_link_libraries(learn
