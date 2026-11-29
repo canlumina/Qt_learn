@@ -92,6 +92,8 @@ add_executable(learn
     demos/containers/widget.h
     demos/containers/groupbox.cpp
     demos/containers/groupbox.h
+    demos/containers/tabwidget.cpp
+    demos/containers/tabwidget.h
 )
 
 target_link_libraries(learn

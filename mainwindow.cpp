@@ -21,6 +21,7 @@
 #include "demos/display/frame.h"
 #include "demos/containers/widget.h"
 #include "demos/containers/groupbox.h"
+#include "demos/containers/tabwidget.h"
 
 #include <QHBoxLayout>
 #include <QListWidget>
@@ -79,6 +80,7 @@ MainWindow::MainWindow(QWidget *parent)
     addDemo("QFrame", new Frame(this));
     addDemo("QWidget", new Widget(this));
     addDemo("QGroupBox", new GroupBox(this));
+    addDemo("QTabWidget", new TabWidget(this));
 
     listWidget->setCurrentRow(0);
 }
