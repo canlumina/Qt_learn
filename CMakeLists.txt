@@ -90,6 +90,8 @@ add_executable(learn
     # 容器控件
     demos/containers/widget.cpp
     demos/containers/widget.h
+    demos/containers/groupbox.cpp
+    demos/containers/groupbox.h
 )
 
 target_link_libraries(learn
