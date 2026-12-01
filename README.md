@@ -38,11 +38,31 @@ CMake Tools 的配置预设和构建预设均建议选择 `qt6-local`。
 - `demos/layouts/`：QVBoxLayout、QHBoxLayout、QGridLayout、QFormLayout，练习纵向/横向排列、网格定位与跨列、表单换行、控件伸缩及输入回显；新增方法见 [目录说明](demos/layouts/README.md)。
 - `demos/display/`：QLabel、QProgressBar、QGraphicsView、QFrame，练习文字与图片显示、模拟进度、图形交互、带边框容器与水平分隔线；新增方法见 [目录说明](demos/display/README.md)。
 - `demos/containers/`：QWidget、QGroupBox、QTabWidget、QStackedWidget、QDockWidget、QMdiArea，练习参数区域整体启用或禁用、独立单选分组、可勾选分组框、选项卡分页、列表导航、日志面板停靠及显示切换，以及多文档子窗口的新建、平铺与层叠；新增方法见 [目录说明](demos/containers/README.md)。
+- 进阶项目按专题放在 `demos/io/`、`demos/data/`、`demos/painting/`、`demos/network/`、`demos/database/`、`demos/multimedia/`、`demos/projects/`，共 14 个参考 demo；入口是独立的 [advanced_examples](advanced/README.md)，每个项目保持一对 `.h/.cpp`。
 
-各示例保持独立的 `.h/.cpp`，构建文件中显式列出源码，主窗口通过 `addDemo()` 注册页面。历史学习日志中的 `demos/xxx` 路径现已迁移为 `demos/buttons/xxx`。
+各示例保持独立的 `.h/.cpp`，构建文件中显式列出源码。基础练习由 `learn` 主窗口通过 `addDemo()` 注册，进阶项目由 `advanced/advancedwindow.cpp` 的项目表注册。历史学习日志中的 `demos/xxx` 路径现已迁移为 `demos/buttons/xxx`。
+
+## 运行进阶项目
+
+当前环境已用 Qt 5.15.2 验证，可直接使用现有预设：
+
+```bash
+cmake --preset qt5-desktop
+cmake --build build/qt5 --target advanced_examples advanced_checks --parallel 4
+./build/qt5/advanced/advanced_examples
+# 单独打开文本编辑器
+./build/qt5/advanced/advanced_examples --project 01-text
+QT_QPA_PLATFORM=offscreen ./build/qt5/advanced/advanced_checks
+```
+
+从[项目教程索引](docs/advanced/README.md)依次学习文件与配置、表格、绘图、网络、SQLite、多媒体和综合采集。每篇提供用途、操作步骤、实际启动截图、完整代码及继续练习。可选模块、数据目录和验证范围见[运行说明](docs/advanced/verification.md)。Qt 6 的配置路径需按本机安装调整，本次未验证 Qt 6。
 
 ## 学习文档
 
+- [Qt 进阶学习路线](docs/Qt进阶学习路线.md)：从文本读写、数据表格与绘图，到网络、SQLite、多媒体及综合数据采集项目，附分阶段功能与验收清单。
+- [14 个进阶项目教程](docs/advanced/README.md)：每项目一篇文档，附实际启动截图、完整 `.h/.cpp`、操作步骤与练习题。
+- [进阶项目运行与验证说明](docs/advanced/verification.md)：构建开关、本机网络联调、数据目录和验证边界。
+- [进阶项目文档与示例开发记录](docs/2026-12-01-28-Qt进阶项目文档与示例.md)。
 - [剩余控件学习路线与示例教程](docs/examples/README.md)：用途、常用方式、操作步骤、实际运行截图，以及全部 `.h/.cpp` 代码。
 - [全部示例效果图](docs/examples/gallery.md)：按八个分类浏览 52 个示例的运行界面；[截图更新方法](docs/examples/screenshots.md)。
 - [示例运行截图与文档同步开发记录](docs/2026-12-01-26-examples运行截图与文档同步.md)。

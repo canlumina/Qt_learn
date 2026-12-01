@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "captured_at_utc": "2026-12-01T05:14:25.395462+00:00",
+  "captured_at_utc": "2026-12-01T09:35:59.086265+00:00",
   "method": "运行 widget_examples，使用 QWidget::grab() 捕获页面及实际弹窗",
   "sources": {
-    "CMakeLists.txt": "bfc346f2ecb5e0909046ee51760c38674365d9bbcb0d3abb3ce51fa527863c7c",
+    "CMakeLists.txt": "bc7202cfb57000a1ab461ef0587d17ed2371f8af47ecb0b5359fb3de97b7a0c7",
     "examples/CMakeLists.txt": "01feeab56d75e329e36cfde3c1c7ebdbda225fd70274cf31010b6f12e80cd1a1",
     "examples/buttons/toolbuttonexample.cpp": "593b4d28b0945cdfdd461f71f06fc4fe6027d963e018649250ae1b536b7847c5",
     "examples/buttons/toolbuttonexample.h": "161d993cea9f84d1f80253f92d4612a5c2af63290c453d55293590d7581afc9e",
@@ -170,7 +170,7 @@
           "height": 638,
           "kind": "page",
           "width": 858,
-          "sha256": "78eb6c07ee6c15917203678d29b2ae9582266f80def8d108bf62da4122265b98"
+          "sha256": "0d3d04b453955812d1e53d97b8a5265f531a93c03d9483e60ed5eecb8a3224b0"
         }
       ],
       "platform": "offscreen",
@@ -238,7 +238,7 @@
           "height": 638,
           "kind": "page",
           "width": 858,
-          "sha256": "f388e8978c017698bff547698d7e9fd64959425e9f826647865cb9319c5a06ee"
+          "sha256": "ab9865467b34976f3450d504caa4f282726406060f52931d19a39a330f3faa89"
         }
       ],
       "platform": "offscreen",
@@ -958,7 +958,7 @@
           "height": 480,
           "kind": "popup",
           "width": 760,
-          "sha256": "0d3ce5c57bfc44556222a24b21e74387ef2800f10347f5346af305c426d9836c"
+          "sha256": "68d9b95239fa74ceb4967cb6ca58687a820b43c1e918d615df27cf45130456a6"
         }
       ],
       "platform": "offscreen",

@@ -1,0 +1,144 @@
+[
+  {
+    "id": "01-text", "title": "UTF-8 文本编辑器", "category": "io", "stem": "textfiledemo", "module": "Core / Widgets",
+    "purpose": "在已有纯文本控件上补齐真实文件操作，理解编辑状态与磁盘内容的区别。",
+    "flow": "选择路径 → 有界读取 → UTF-8 校验 → 替换编辑器；编辑 → QSaveFile 写入 → commit 成功 → 清除修改标记。",
+    "apis": "QFile、QSaveFile、QTextDocument::isModified、QFileDialog、Qt 5 QTextCodec / Qt 6 QStringDecoder。",
+    "steps": ["输入中文和换行，观察文件名前的 *。", "点击保存，选择自己新建的测试文件；修改后另存为另一份。", "打开已保存文件，核对文字；新建或关闭程序时选择取消，确认内容保留。", "用不可写路径测试保存失败，确认修改标记仍在；打开无效 UTF-8 或超过 2 MiB 的文件应被拒绝。"],
+    "limits": "仅面向不超过 2 MiB 的有效 UTF-8 文本，不做编码猜测、富文本或大文件后台加载；切换项目保留编辑器，关闭浏览器才统一询问。",
+    "tasks": ["增加字数、行数和当前编码显示。", "增加最近打开记录，并处理文件已被外部修改的情况。"],
+    "references": ["https://doc.qt.io/qt-6/qsavefile.html", "https://doc.qt.io/qt-6/qtextdocument.html"],
+    "shared": ["common/demohelpers.h", "common/demohelpers.cpp"]
+  },
+  {
+    "id": "02-log", "title": "追加日志记录器", "category": "io", "stem": "logfiledemo", "module": "Core / Widgets",
+    "purpose": "区分日志文件和显示窗口，练习追加写入、定时任务、错误处理及显示容量控制。",
+    "flow": "按钮或一秒定时器 → 生成带时间的模拟日志 → QFile Append 写入并 flush → 成功后追加显示。",
+    "apis": "QFile、QIODevice::Append、QTimer、QDateTime、QPlainTextEdit::setMaximumBlockCount。",
+    "steps": ["确认路径指向学习目录或新建测试文件，点击追加一条。", "开始定时追加，暂停后再继续；用文本编辑器查看日志是否累积。", "清空显示并再次追加，确认旧文件内容保留。", "停止后将路径改为不存在的父目录，确认失败可见且定时器停止。"],
+    "limits": "显示最多 500 段；磁盘文件持续追加，未实现日志轮转或后台写入。每次打开、写入、flush 后关闭文件；小批量学习数据使用 GUI 线程。",
+    "tasks": ["按日期或文件大小轮转日志。", "把磁盘写入移到工作线程，同时设计队列上限和退出刷新。"],
+    "references": ["https://doc.qt.io/qt-6/qfile.html"], "shared": ["common/demohelpers.h", "common/demohelpers.cpp"]
+  },
+  {
+    "id": "03-config", "title": "INI 配置与 JSON 导入导出", "category": "io", "stem": "configdemo", "module": "Core / Widgets",
+    "purpose": "持久化设备参数，并在导入配置前统一校验，避免部分字段生效后才发现错误。",
+    "flow": "表单 → JSON 对象 → 字段校验 → QSettings sync；导入 UTF-8 JSON → 解析对象 → 整体验证 → 应用表单。",
+    "apis": "QSettings、QJsonDocument、QJsonObject、QJsonParseError、QStandardPaths。",
+    "steps": ["修改名称和采样间隔，保存 INI 后重启进阶程序，确认恢复。", "导出 JSON，观察 name 和 intervalMs。", "把间隔改为负数、浮点数或字符串后导入，确认整个表单保持不变。", "导入空对象，确认使用文档约定的默认名称和 1000 ms。"],
+    "limits": "名称 1～80 个字符，间隔 100～60000 的整数；JSON 文件最多 64 KiB；导入只改表单，需点击保存 INI 才持久化；暂不保存主窗口几何信息。",
+    "tasks": ["加入配置版本号及旧版本迁移。", "增加窗口位置恢复并处理多屏幕布局变化。"],
+    "references": ["https://doc.qt.io/qt-6/qsettings.html", "https://doc.qt.io/qt-6/qjsondocument.html"], "shared": ["common/demohelpers.h", "common/demohelpers.cpp"]
+  },
+  {
+    "id": "04-table", "title": "采样数据表格与 CSV", "category": "data", "stem": "sampletabledemo", "module": "Gui / Widgets",
+    "purpose": "理解源模型、代理和视图，学习数值排序、通道筛选以及正确删除代理选中行。",
+    "flow": "模拟值 → 源模型 → 筛选排序代理 → QTableView；删除时代理索引映射到源模型；导出读取代理当前顺序。",
+    "apis": "QStandardItemModel、QSortFilterProxyModel::mapToSource、QTableView、Qt::DisplayRole。",
+    "steps": ["点击数值表头排序，核对 0、7.25、14.5 等按数字排列。", "输入 CH1 筛选，添加数据观察源模型与可见行数的区别。", "排序筛选后选中一行删除，确认删除的是所选数据。", "导出 CSV，核对列顺序及筛选结果；此示例只导出，不导入 CSV。"],
+    "limits": "最多保留 1000 行，不允许直接编辑；CSV 为 UTF-8，所有字段加双引号，内部引号翻倍；不实现电子表格公式执行。",
+    "tasks": ["用自定义 QAbstractTableModel 代替 QStandardItemModel。", "增加严格格式的 CSV 导入和逐行错误提示。"],
+    "references": ["https://doc.qt.io/qt-6/model-view-programming.html"], "shared": ["common/demohelpers.h", "common/demohelpers.cpp"]
+  },
+  {
+    "id": "05-canvas", "title": "自定义画布与 PNG 导出", "category": "painting", "stem": "canvasdemo", "module": "Gui / Widgets",
+    "purpose": "练习自定义 QWidget 绘制，理解颜色状态、逻辑坐标和窗口重绘。",
+    "flow": "颜色按钮改变状态 → update 请求重绘 → paintEvent 中用 QPainter 根据逻辑坐标绘制 → grab 导出实际画布。",
+    "apis": "QWidget::paintEvent、QPainter、QPen、QBrush、坐标平移缩放、QPixmap::save。",
+    "steps": ["改变窗口大小，观察图形等比缩放并居中。", "选择颜色后遮挡并恢复窗口，确认颜色和图形仍保留。", "导出 PNG 并打开图片，确认只包含画布。", "选择不可写目标测试保存失败提示。"],
+    "limits": "第一版绘制固定矩形、椭圆、线和文字，未加入鼠标画笔；导出使用控件实际渲染结果，不是矢量文件。",
+    "tasks": ["保存鼠标轨迹，并在 paintEvent 重画笔迹。", "将绘制逻辑提取到函数，分别渲染到 QImage 和打印设备。"],
+    "references": ["https://doc.qt.io/qt-6/qpainter.html"], "shared": []
+  },
+  {
+    "id": "06-curve", "title": "有限容量实时曲线", "category": "painting", "stem": "livecurvedemo", "module": "Gui / Widgets",
+    "purpose": "从数据点到像素坐标完成一条实时曲线，理解刷新频率和内存边界。",
+    "flow": "100 ms 定时生成正弦值 → 保存最近 300 点 → update → 0～100 数值映射到画图区，Y 轴反向。",
+    "apis": "QTimer、QVector、QPainterPath、QRectF、QPainter 裁剪。",
+    "steps": ["观察预置 120 点，点击开始继续推进曲线。", "暂停后添加一点，确认只增加一个模拟值。", "连续运行超过 300 点，确认缓存仍是 300。", "清空后重新采样并缩放窗口，检查坐标轴和曲线。"],
+    "limits": "固定 0～100 纵轴和 300 点横轴，单曲线；没有图表库依赖，不包含缩放、游标或时间刻度。",
+    "tasks": ["加入多曲线及图例。", "改为环形缓冲和时间横轴，比较采样与绘制频率。"],
+    "references": ["https://doc.qt.io/qt-6/qpainterpath.html"], "shared": []
+  },
+  {
+    "id": "07-tcp", "title": "TCP 通信助手与 JSON 行协议", "category": "network", "stem": "tcpdemo", "module": "Network / Widgets",
+    "purpose": "同时观察本机服务端和客户端，理解 TCP 字节流、消息重组和异步连接状态。",
+    "flow": "监听本机临时端口 → 客户端连接 → UTF-8 JSON 加换行 → 服务端缓冲重组 → 回显 → 客户端解析。",
+    "apis": "QTcpServer、QTcpSocket、readyRead、stateChanged、QTimer、QJsonDocument。",
+    "steps": ["启动本机服务端，端口 0 会自动分配并回填。", "点击连接后发送 JSON，对比服务端收到和客户端回显。", "点击分段发送，确认服务端收到的是完整对象。", "断开再连接，停止服务端，或填写未监听端口，观察恢复与错误提示。"],
+    "limits": "服务端仅监听回环地址且只接收一个客户端；单帧 64 KiB；发送积压超过 128 KiB 时拒绝继续；连接超时 3 秒。不是通用服务器框架。",
+    "tasks": ["一次发送两行，观察合帧处理。", "增加长度头协议、消息类型和应用层确认。"],
+    "references": ["https://doc.qt.io/qt-6/qtnetwork-programming.html"], "shared": ["common/lineprotocol.h", "common/lineprotocol.cpp"]
+  },
+  {
+    "id": "08-http", "title": "异步 HTTP JSON 客户端", "category": "network", "stem": "httpdemo", "module": "Network / Widgets",
+    "purpose": "无需外部服务即可练习 HTTP 请求、取消、超时、状态码和 JSON 错误。",
+    "flow": "用户 URL → QNetworkAccessManager GET → readyRead 有界累积 → finished 检查 HTTP 与网络状态 → JSON 格式化 → deleteLater。",
+    "apis": "QNetworkAccessManager、QNetworkReply、QNetworkRequest、QJsonParseError、QTimer。",
+    "steps": ["启动本机接口后点击 GET，观察格式化 JSON。", "把 /json 改为 /invalid，观察 JSON 解析失败。", "把路径改为 /error，观察 HTTP 500。", "请求不可达地址或响应缓慢接口，尝试取消并观察 5 秒超时。"],
+    "limits": "一次只发一个 GET，响应最多 256 KiB、超时 5 秒；仅接受 HTTP(S)。内置接口仅用于学习，限制请求头 8 KiB，不是完整 HTTP 服务实现；HTTPS 仍依赖 TLS 后端。",
+    "tasks": ["增加下载进度和流式写文件。", "增加 Content-Type 检查和自定义业务字段校验。"],
+    "references": ["https://doc.qt.io/qt-6/qnetworkaccessmanager.html"], "shared": []
+  },
+  {
+    "id": "09-udp", "title": "本机 UDP 数据报", "category": "network", "stem": "udpdemo", "module": "Network / Widgets",
+    "purpose": "观察 UDP 的消息边界，并与 TCP 的流式接收进行对照。",
+    "flow": "两个本机 socket 绑定临时端口 → writeDatagram → readyRead 逐个读取 → 显示来源地址、端口和内容。",
+    "apis": "QUdpSocket、bind、hasPendingDatagrams、pendingDatagramSize、readDatagram。",
+    "steps": ["点击绑定本机端点，记录两个自动分配的端口。", "输入中文或空文本发送，观察字节长度和内容。", "连续发送多次，确认每条是独立的数据报。", "重新绑定端点，确认仍能发送；与 TCP 分段实验比较。"],
+    "limits": "仅本机单向发送，输入最多 1000 个字符，接收最多读取 4096 字节；不包含重传、排序、广播或设备发现。",
+    "tasks": ["添加序号并检测丢包与乱序。", "在可配置网卡和地址上练习设备发现。"],
+    "references": ["https://doc.qt.io/qt-6/qudpsocket.html"], "shared": []
+  },
+  {
+    "id": "10-sqlite", "title": "SQLite 记录增删改查", "category": "database", "stem": "sqlitedemo", "module": "Sql / Widgets / QSQLITE 插件",
+    "purpose": "使用 Qt Sql 操作 SQLite 3，理解参数绑定、主键及连接生命周期。",
+    "flow": "打开独立文件 → 建表与索引 → 用户输入绑定 SQL 参数 → 写入事务 → 查询最近 100 条 → 表格展示。",
+    "apis": "QSqlDatabase、QSqlQuery::prepare / bindValue、事务、lastError、命名连接。",
+    "steps": ["打开学习数据库，新增几条不同通道和值。", "通道中输入单引号，如 CH'1，确认能够正确保存。", "选中记录后修改表单并点击更新，再删除一条。", "重启并打开数据库，确认剩余记录仍在；删除操作仅针对学习数据库。"],
+    "limits": "只显示最近 100 条，数值 0～100，通道 1～80 字符；写入默认 samples.sqlite，与历史查询共用文件。连接仅在创建线程使用，未引入后台 SQL 任务。",
+    "tasks": ["增加表结构版本管理。", "使用 QSqlQueryModel 或自定义模型替代表格缓存。"],
+    "references": ["https://doc.qt.io/qt-6/sql-driver.html", "https://doc.qt.io/qt-6/qsqlquery.html"], "shared": ["common/samplestore.h", "common/samplestore.cpp", "common/demohelpers.h", "common/demohelpers.cpp"]
+  },
+  {
+    "id": "11-history", "title": "历史数据分页与批量事务", "category": "database", "stem": "historydemo", "module": "Sql / Widgets / QSQLITE 插件",
+    "purpose": "在记录管理基础上练习批量插入、条件查询、稳定分页和导出当前页。",
+    "flow": "100 条模拟记录 → 单事务插入 → 通道及时间条件 → LIMIT/OFFSET 每页 50 条 → 当前页 CSV。",
+    "apis": "QSqlDatabase::transaction / commit / rollback、绑定 LIMIT/OFFSET、QDateTimeEdit、索引。",
+    "steps": ["打开数据库，点击插入 100 条。", "查询全部通道，再选择 CH1 和一个时间范围。", "上一页、下一页，观察每页最多 50 条及稳定时间、ID 排序。", "导出当前页；同时打开练习 10，刷新观察共享数据库的变化。"],
+    "limits": "时间闭区间，通道非空时精确匹配；修改筛选条件后先点击查询再翻页。OFFSET 适合小数据学习，数据很大时需要游标分页。未自动清理磁盘历史。",
+    "tasks": ["比较通道时间索引与无索引的执行计划。", "改用时间和 ID 作为游标分页，并加后台查询取消。"],
+    "references": ["https://doc.qt.io/qt-6/qsqldatabase.html"], "shared": ["common/samplestore.h", "common/samplestore.cpp", "common/demohelpers.h", "common/demohelpers.cpp"]
+  },
+  {
+    "id": "12-audio", "title": "本地音频播放器", "category": "multimedia", "stem": "audioplayerdemo", "module": "Multimedia / MultimediaWidgets / Widgets",
+    "purpose": "学习媒体状态、播放控制、音量和进度；Qt 5/6 的接口差异集中封装。",
+    "flow": "选择文件或生成测试 WAV → 加载媒体 → 用户点击播放 → 状态和位置通知界面 → 拖动释放后 seek。",
+    "apis": "QMediaPlayer；Qt 6 QAudioOutput；Qt 5 setMedia / setVolume；位置、时长、错误和播放状态信号。",
+    "steps": ["点击生成测试 WAV，生成一秒 440 Hz PCM；程序只加载，不自动播放。", "确认系统音量后点击播放，测试暂停和停止。", "打开自己的较长音频，测试音量与拖动进度。", "打开不支持的文件观察错误；切换到其他项目应停止播放。"],
+    "limits": "编译和页面创建不代表播放成功；依赖真实音频设备、Qt 媒体后端及编解码器。没有录音、播放列表或网络流。",
+    "tasks": ["增加播放列表、循环模式和时长格式化。", "了解设备枚举后添加音频输出设备选择。"],
+    "references": ["https://doc.qt.io/qt-6/qmediaplayer.html"], "shared": ["common/demohelpers.h", "common/demohelpers.cpp"]
+  },
+  {
+    "id": "13-video", "title": "本地视频播放器", "category": "multimedia", "stem": "videoplayerdemo", "module": "Multimedia / MultimediaWidgets / Widgets",
+    "purpose": "复用音频控制并将视频输出到 QWidget 界面。",
+    "flow": "选择本地视频 → QMediaPlayer 加载 → QVideoWidget 显示视频 → 共用进度、音量和状态。",
+    "apis": "QMediaPlayer::setVideoOutput、QVideoWidget、Qt::KeepAspectRatio。",
+    "steps": ["打开自己准备的小视频文件。", "播放、暂停、停止，并拖动进度。", "调整窗口尺寸，观察视频保持比例。", "切换页面确认停止；测试不支持的格式和文件加载失败提示。"],
+    "limits": "需自己准备可用的视频文件，仓库不附带第三方媒体。真实解码和画面需桌面及目标设备验证；视频页复用音频页的 MediaPanel。",
+    "tasks": ["加入全屏、截图和键盘快捷键。", "研究视频帧处理与硬件解码能力，避免在 GUI 线程执行重计算。"],
+    "references": ["https://doc.qt.io/qt-6/qvideowidget.html"], "shared": ["demos/multimedia/audioplayerdemo.h", "demos/multimedia/audioplayerdemo.cpp"]
+  },
+  {
+    "id": "14-acquisition", "title": "综合数据采集上位机", "category": "projects", "stem": "acquisitiondemo", "module": "Network / Sql / Widgets / QSQLITE 插件",
+    "purpose": "把模拟或 TCP 数据、表格、曲线、批量落库、历史回放与导出组合成可运行项目。",
+    "flow": "模拟定时器或 TCP JSON 行 → 字段验证 → 最近 300 条表格与曲线 → 最多 1000 条待写队列 → 一秒 SQLite 事务 → 历史查询及 CSV。",
+    "apis": "复用 CurveCanvas、JsonLineDecoder、SampleStore 和 DemoHelpers；状态控制、定时批量提交和错误恢复。",
+    "steps": ["选择本地模拟开始，观察表格、曲线和待写数量。", "停止并保存，查询最近 200 条，再导出表格。", "重启程序查询历史，确认文件持久化。", "TCP 模式可配合 advanced/tools/sample_server.py：启动脚本后填写其端口并开始；每行格式为 {\"channel\":\"CH1\",\"value\":42.5}。"],
+    "limits": "这是小数据教学实现：GUI 线程执行有界数据库批次，忙等待限制 100 ms；磁盘数据不自动清理。写入失败保留待写队列，停止并保存可重试；正常关闭前要求提交成功。强制终止仍可能丢失尚未提交的内存队列。",
+    "tasks": ["将数据库写入迁到专属 worker 线程，定义有界队列和退出确认。", "扩展多通道独立曲线、报警阈值、配置恢复和按条件历史检索。"],
+    "references": ["https://doc.qt.io/qt-6/qtnetwork-programming.html", "https://doc.qt.io/qt-6/threads-qobject.html"],
+    "shared": ["common/samplestore.h", "common/samplestore.cpp", "common/lineprotocol.h", "common/lineprotocol.cpp", "demos/painting/livecurvedemo.h", "demos/painting/livecurvedemo.cpp"]
+  }
+]

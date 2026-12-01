@@ -217,3 +217,11 @@ Qt 已经做好的标准弹窗，一行代码就能用。
 7. **按需扩展**：其余输入、显示控件、QToolBox；QMdiArea 已完成临时文档新建/平铺/层叠练习，后续可尝试活动子窗口切换和关闭前的保存提示；QDockWidget 已完成日志面板停靠/显示切换练习，后续可尝试保存和恢复停靠布局；QGraphicsView 已完成基础练习，后续可尝试图形分组和场景坐标转换。
 
 原有 `demos/` 是你的练习记录；新 `examples/` 是完整参考库，建议边练习边写自己的开发记录。目标板上的字体、浮动窗口、对话框和剪贴板效果需要单独验证。
+
+## 十二、进入进阶实践
+
+已有控件基础后，可按[Qt 进阶学习路线](Qt进阶学习路线.md)推进：文本读写与配置 → 数据表格 → 自定义绘图与曲线 → 网络通信 → SQLite → 多媒体，最后组合为模拟数据采集上位机。
+
+进阶路线的 14 个参考 demo 已实现，分别放在七个专题目录，使用独立程序 `advanced_examples` 运行。[项目教程索引](advanced/README.md)包含每项的用途、常用 API、操作步骤、实际启动截图和完整 `.h/.cpp`；[运行说明](advanced/verification.md)提供依赖、数据目录与验证边界。
+
+这些项目复用上表已标记的 ✅ QPlainTextEdit、✅ QTableView、✅ QFileDialog 等界面基础，并加入 QStandardItemModel 与 QSortFilterProxyModel 的组合用法。QFile、QPainter、QTcpSocket、QSqlDatabase、QMediaPlayer 属于本次进阶专题，按项目记录参考实现，不重复添加为基本控件条目。个人复写进度保留在路线文档的复选框中，建议从 01 文本编辑器开始，再做日志和配置。
