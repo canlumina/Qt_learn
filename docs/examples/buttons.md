@@ -16,6 +16,18 @@
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QToolButton 示例页面](images/buttons/toolbuttonexample.png)
+
+**展开的菜单或对话框**：展开后的实际菜单或对话框（单独抓取弹窗内容，不含系统标题栏）。
+
+![QToolButton 展开的菜单或对话框](images/buttons/toolbuttonexample-popup.png)
+
 ### 头文件：`examples/buttons/toolbuttonexample.h`
 
 ```cpp

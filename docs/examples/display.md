@@ -16,6 +16,14 @@
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QLabel 示例页面](images/display/labelexample.png)
+
 ### 头文件：`examples/display/labelexample.h`
 
 ```cpp
@@ -98,6 +106,14 @@ LabelExample::LabelExample(QWidget *parent)
 **注意事项**：真实工作放入工作线程，再通过信号把进度传回 GUI；本例没有 sleep 或真实任务。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：点击“开始 / 重新开始”后，定时器正在推进模拟进度。
+
+![QProgressBar 示例页面](images/display/progressbarexample.png)
 
 ### 头文件：`examples/display/progressbarexample.h`
 
@@ -200,6 +216,14 @@ ProgressBarExample::ProgressBarExample(QWidget *parent)
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QTextBrowser 示例页面](images/display/textbrowserexample.png)
+
 ### 头文件：`examples/display/textbrowserexample.h`
 
 ```cpp
@@ -277,6 +301,14 @@ TextBrowserExample::TextBrowserExample(QWidget *parent)
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QLCDNumber 示例页面](images/display/lcdnumberexample.png)
+
 ### 头文件：`examples/display/lcdnumberexample.h`
 
 ```cpp
@@ -351,6 +383,14 @@ LCDNumberExample::LCDNumberExample(QWidget *parent)
 **操作步骤**：点击日期、切换月份，观察标签。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QCalendarWidget 示例页面](images/display/calendarwidgetexample.png)
 
 ### 头文件：`examples/display/calendarwidgetexample.h`
 
@@ -428,6 +468,14 @@ CalendarWidgetExample::CalendarWidgetExample(QWidget *parent)
 **注意事项**：视图不会拥有外部传入的 scene，因此给 scene 设置页面父对象；scene 负责销毁图元。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QGraphicsView 示例页面](images/display/graphicsviewexample.png)
 
 ### 头文件：`examples/display/graphicsviewexample.h`
 
@@ -525,6 +573,14 @@ GraphicsViewExample::GraphicsViewExample(QWidget *parent)
 **注意事项**：速查表里的 Line 与容器 QFrame 是同一个类，本页同时覆盖两种用法。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QFrame 示例页面](images/display/frameexample.png)
 
 ### 头文件：`examples/display/frameexample.h`
 

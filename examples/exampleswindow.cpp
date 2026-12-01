@@ -179,6 +179,18 @@ void ExamplesWindow::showExample(int row)
     stack->setCurrentWidget(pages[row]);
 }
 
+QWidget *ExamplesWindow::openExample(const QString &control)
+{
+    for (int row = 0; row < exampleCount; ++row) {
+        if (control == QString::fromUtf8(entries[row].control)) {
+            list->setCurrentRow(row);
+            list->scrollToItem(list->item(row));
+            return pages[row];
+        }
+    }
+    return nullptr;
+}
+
 void ExamplesWindow::filterExamples(const QString &text)
 {
     int firstVisible = -1;

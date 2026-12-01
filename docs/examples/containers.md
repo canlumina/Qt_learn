@@ -18,6 +18,14 @@
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QWidget 示例页面](images/containers/widgetexample.png)
+
 ### 头文件：`examples/containers/widgetexample.h`
 
 ```cpp
@@ -93,6 +101,14 @@ WidgetExample::WidgetExample(QWidget *parent)
 **注意事项**：组内单选依靠相同父对象互斥；不同组的父对象不同，因此互不干扰。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QGroupBox 示例页面](images/containers/groupboxexample.png)
 
 ### 头文件：`examples/containers/groupboxexample.h`
 
@@ -171,6 +187,14 @@ GroupBoxExample::GroupBoxExample(QWidget *parent)
 **操作步骤**：切换标签，观察当前索引提示。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QTabWidget 示例页面](images/containers/tabwidgetexample.png)
 
 ### 头文件：`examples/containers/tabwidgetexample.h`
 
@@ -252,6 +276,14 @@ TabWidgetExample::TabWidgetExample(QWidget *parent)
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QStackedWidget 示例页面](images/containers/stackedwidgetexample.png)
+
 ### 头文件：`examples/containers/stackedwidgetexample.h`
 
 ```cpp
@@ -331,6 +363,14 @@ StackedWidgetExample::StackedWidgetExample(QWidget *parent)
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QScrollArea 示例页面](images/containers/scrollareaexample.png)
+
 ### 头文件：`examples/containers/scrollareaexample.h`
 
 ```cpp
@@ -405,6 +445,14 @@ ScrollAreaExample::ScrollAreaExample(QWidget *parent)
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QSplitter 示例页面](images/containers/splitterexample.png)
+
 ### 头文件：`examples/containers/splitterexample.h`
 
 ```cpp
@@ -478,6 +526,14 @@ SplitterExample::SplitterExample(QWidget *parent)
 **注意事项**：QToolBox 通常一次显示一个页，不等同于可同时展开多组的树控件。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QToolBox 示例页面](images/containers/toolboxexample.png)
 
 ### 头文件：`examples/containers/toolboxexample.h`
 
@@ -556,6 +612,14 @@ ToolBoxExample::ToolBoxExample(QWidget *parent)
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QDockWidget 示例页面](images/containers/dockwidgetexample.png)
+
 ### 头文件：`examples/containers/dockwidgetexample.h`
 
 ```cpp
@@ -631,6 +695,14 @@ DockWidgetExample::DockWidgetExample(QWidget *parent)
 **操作步骤**：新建几页，分别点击平铺、层叠，也可关闭子窗口。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：新建第二份临时文档后点击“平铺”，同时显示两个子窗口。
+
+![QMdiArea 示例页面](images/containers/mdiareaexample.png)
 
 ### 头文件：`examples/containers/mdiareaexample.h`
 

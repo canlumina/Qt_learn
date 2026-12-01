@@ -10,6 +10,8 @@
 
 **学习进度**：控件名称前的 ✅ 表示 `demos/` 或 `examples/` 中已有示例可运行、可参考，并不等于已经亲自学完。每完成一个 demo，同步更新对应控件的标记和文末学习进度。
 
+**运行效果**：`examples/` 的 52 个参考示例均配有实际运行截图，见[分类教程](examples/README.md)和[效果图总览](examples/gallery.md)；菜单与对话框另附展开截图，[更新方法](examples/screenshots.md)可用于修改示例后重新生成。
+
 ---
 
 ## 一、先分清三个概念
@@ -204,7 +206,7 @@ Qt 已经做好的标准弹窗，一行代码就能用。
 
 原表未打勾的 52 个不同类已补齐到 `examples/`。同一行包含多个类时，每个类各有独立 `.h/.cpp`；QFrame 同时覆盖边框与分隔线。
 
-完整用途、常见用法、操作步骤、注意事项和源码见 [剩余控件学习路线与教程](examples/README.md)。建议按顺序学习，每页完成“运行 → 修改参数/连接 → 独立复写”：
+完整用途、常见用法、操作步骤、注意事项、实际运行截图和源码见 [剩余控件学习路线与教程](examples/README.md)。也可先通过[效果图总览](examples/gallery.md)选择感兴趣的界面，再按顺序学习，每页完成“运行 → 修改参数/连接 → 独立复写”：
 
 1. **布局基础**：QVBoxLayout、QHBoxLayout、QGridLayout、QFormLayout 已完成独立练习，接着实现 QSpacerItem；可比较表单的换行策略，以及不同列伸缩因子和跨行、跨列的效果。
 2. **输入与反馈**：QLabel、QProgressBar、QGraphicsView、QFrame 已完成独立练习，覆盖文字/图片、模拟进度、图形交互、边框与水平分隔线，显示类下一项可学习 QTextBrowser；输入类继续验证 QPlainTextEdit 的文件路径、失败提示和只读切换，再学习 QDoubleSpinBox → QSlider → 日期时间输入。

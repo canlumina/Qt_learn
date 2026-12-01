@@ -3,6 +3,8 @@ add_executable(widget_examples
     main.cpp
     exampleswindow.cpp
     exampleswindow.h
+    tools/screenshotcapture.cpp
+    tools/screenshotcapture.h
     buttons/toolbuttonexample.cpp
     buttons/toolbuttonexample.h
     inputs/doublespinboxexample.cpp

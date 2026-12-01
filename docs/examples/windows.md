@@ -18,6 +18,14 @@
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QMainWindow 示例页面](images/windows/mainwindowexample.png)
+
 ### 头文件：`examples/windows/mainwindowexample.h`
 
 ```cpp
@@ -101,6 +109,18 @@ MainWindowExample::MainWindowExample(QWidget *parent)
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QMenuBar 示例页面](images/windows/menubarexample.png)
+
+**展开的菜单或对话框**：展开后的实际菜单或对话框（单独抓取弹窗内容，不含系统标题栏）。
+
+![QMenuBar 展开的菜单或对话框](images/windows/menubarexample-popup.png)
+
 ### 头文件：`examples/windows/menubarexample.h`
 
 ```cpp
@@ -174,6 +194,18 @@ MenuBarExample::MenuBarExample(QWidget *parent)
 **操作步骤**：在文本区右键或点击“显示菜单”，切换换行或执行全选。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QMenu 示例页面](images/windows/menuexample.png)
+
+**展开的菜单或对话框**：展开后的实际菜单或对话框（单独抓取弹窗内容，不含系统标题栏）。
+
+![QMenu 展开的菜单或对话框](images/windows/menuexample-popup.png)
 
 ### 头文件：`examples/windows/menuexample.h`
 
@@ -266,6 +298,18 @@ MenuExample::MenuExample(QWidget *parent)
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：触发“显示网格”动作后，工具栏和状态标签同步更新。
+
+![QAction 示例页面](images/windows/actionexample.png)
+
+**展开的菜单或对话框**：展开后的实际菜单或对话框（单独抓取弹窗内容，不含系统标题栏）。
+
+![QAction 展开的菜单或对话框](images/windows/actionexample-popup.png)
+
 ### 头文件：`examples/windows/actionexample.h`
 
 ```cpp
@@ -347,6 +391,14 @@ ActionExample::ActionExample(QWidget *parent)
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QToolBar 示例页面](images/windows/toolbarexample.png)
+
 ### 头文件：`examples/windows/toolbarexample.h`
 
 ```cpp
@@ -421,6 +473,14 @@ ToolBarExample::ToolBarExample(QWidget *parent)
 **操作步骤**：点击提示按钮，等待两秒，观察永久标签仍保留。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：点击按钮后，状态栏同时显示临时消息和永久模式信息。
+
+![QStatusBar 示例页面](images/windows/statusbarexample.png)
 
 ### 头文件：`examples/windows/statusbarexample.h`
 

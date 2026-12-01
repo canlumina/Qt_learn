@@ -14,7 +14,13 @@ cmake --build build/qt6 --target widget_examples --parallel 4
 ./build/qt6/examples/widget_examples
 ```
 
-若 Qt 安装在其他位置，调整预设的 `CMAKE_PREFIX_PATH`。程序支持按控件名或分类筛选，按需创建页面并保留已创建页面的状态。原 `demos/` 练习及正在编写的 PlainTextEdit 保留。
+若 Qt 安装在其他位置，调整预设的 `CMAKE_PREFIX_PATH`。程序支持按控件名或分类筛选，按需创建页面并保留已创建页面的状态。原 `demos/` 练习保留。
+
+## 实际运行截图
+
+全部 52 个示例已配运行截图，每个控件章节在源码前展示对应界面；菜单与对话框另附展开后的截图。这些图片来自实际启动的 `widget_examples`，由 Qt 的 `QWidget::grab()` 捕获，仅包含示例区域或弹窗内容，不含系统桌面和窗口管理器标题栏。
+
+[浏览全部效果图](gallery.md) · [截图生成与更新方法](screenshots.md) · [截图功能开发记录](../2026-12-01-26-examples运行截图与文档同步.md)
 
 ## 推荐学习顺序
 
@@ -29,7 +35,7 @@ cmake --build build/qt6 --target widget_examples --parallel 4
 
 ## 分类教程与完整源码
 
-每一节包含用途、适用场景、常用 API、操作步骤、注意事项以及完整头文件和实现。代码直接从实际文件嵌入，后续修改后运行 `python3 examples/tools/render_docs.py` 同步；加 `--check` 可只检查同步状态。
+每一节包含用途、适用场景、常用 API、操作步骤、注意事项、实际运行截图以及完整头文件和实现。代码直接从实际文件嵌入，后续修改后运行 `python3 examples/tools/render_docs.py` 同步；源码变更时先按[截图说明](screenshots.md)重新构建并捕获图片；加 `--check` 可只检查同步状态。
 
 | 分类 | 数量 | 阅读入口 |
 | --- | --- | --- |

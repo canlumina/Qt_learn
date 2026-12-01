@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""从控件目录元数据和实际源码生成带完整代码的 Markdown 教程。"""
+"""从控件元数据、实际运行截图和源码生成 Markdown 教程。"""
 
 import argparse
 import json
 from pathlib import Path
 
+from capture_screenshots import check as check_screenshots
+
 
 def render(root):
-    """生成文档内容映射。root 为工程根目录，返回路径到正文的字典；只读源码。"""
+    """生成文档内容映射。root 为工程根目录，返回路径到正文的字典；只读源码和截图清单。"""
     examples = root / "examples"
     entries = json.loads((examples / "catalog.json").read_text(encoding="utf-8"))
+    manifest = json.loads((root / "docs/examples/images/manifest.json").read_text(encoding="utf-8"))
+    captures = {entry["control"]: entry for entry in manifest["captures"]}
+    errors = check_screenshots(root, entries, manifest)
+    if errors:
+        raise ValueError("；".join(errors))
     categories = {
         "buttons": "按钮", "inputs": "输入控件", "display": "显示控件", "layouts": "布局",
         "containers": "容器", "items": "列表、表格与树", "windows": "主窗口", "dialogs": "对话框",
@@ -27,7 +34,13 @@ def render(root):
                 "```bash\ncmake --preset qt6-desktop\ncmake --build build/qt6 --target widget_examples --parallel 4\n"
                 "./build/qt6/examples/widget_examples\n```\n",
                 "若 Qt 安装在其他位置，调整预设的 `CMAKE_PREFIX_PATH`。程序支持按控件名或分类筛选，"
-                "按需创建页面并保留已创建页面的状态。原 `demos/` 练习及正在编写的 PlainTextEdit 保留。\n",
+                "按需创建页面并保留已创建页面的状态。原 `demos/` 练习保留。\n",
+                "## 实际运行截图\n",
+                "全部 52 个示例已配运行截图，每个控件章节在源码前展示对应界面；菜单与对话框另附展开后的截图。"
+                "这些图片来自实际启动的 `widget_examples`，由 Qt 的 `QWidget::grab()` 捕获，"
+                "仅包含示例区域或弹窗内容，不含系统桌面和窗口管理器标题栏。\n",
+                "[浏览全部效果图](gallery.md) · [截图生成与更新方法](screenshots.md) · "
+                "[截图功能开发记录](../2026-12-01-26-examples运行截图与文档同步.md)\n",
                 "## 推荐学习顺序\n",
                 "1. **布局与容器基础**：QVBoxLayout → QHBoxLayout → QGridLayout → QFormLayout → QSpacerItem → QWidget → QGroupBox。\n"
                 "2. **输入与反馈**：QPlainTextEdit → QDoubleSpinBox → QSlider → 日期/时间输入 → QLabel → QProgressBar。\n"
@@ -38,9 +51,9 @@ def render(root):
                 "每个示例先回答三个问题：谁保存状态？什么信号通知变化？变化后由谁更新界面？"
                 "布局、所有权和信号槽比背下每一个 API 更重要。\n",
                 "## 分类教程与完整源码\n",
-                "每一节包含用途、适用场景、常用 API、操作步骤、注意事项以及完整头文件和实现。"
+                "每一节包含用途、适用场景、常用 API、操作步骤、注意事项、实际运行截图以及完整头文件和实现。"
                 "代码直接从实际文件嵌入，后续修改后运行 `python3 examples/tools/render_docs.py` 同步；"
-                "加 `--check` 可只检查同步状态。\n",
+                "源码变更时先按[截图说明](screenshots.md)重新构建并捕获图片；加 `--check` 可只检查同步状态。\n",
                 "| 分类 | 数量 | 阅读入口 |\n| --- | --- | --- |\n"]
     for category, title in categories.items():
         group = [entry for entry in entries if entry["category"] == category]
@@ -48,14 +61,15 @@ def render(root):
         category_links.append(f"| [{title}]({category}/README.md) | {len(group)} |\n")
         directory = [f"# {title}参考示例\n\n",
                      f"本目录包含 {len(group)} 个示例，每个类各有一对 `.h/.cpp`，由 `widget_examples` 统一运行。\n\n",
-                     f"[用途、常用方式、操作步骤与完整代码](../../docs/examples/{category}.md) · "
+                     f"[用途、常用方式、运行截图与完整代码](../../docs/examples/{category}.md) · "
                      "[返回示例目录](../README.md)\n\n",
-                     "| 控件 | 头文件 | 实现文件 | 示例功能 |\n| --- | --- | --- | --- |\n"]
+                     "| 控件 | 头文件 | 实现文件 | 示例功能 | 运行效果 |\n| --- | --- | --- | --- | --- |\n"]
         for entry in group:
             header = Path(entry["header"]).name
             source = Path(entry["source"]).name
             directory.append(f"| {entry['control']} | [{header}]({header}) | "
-                             f"[{source}]({source}) | {entry['demo']} |\n")
+                             f"[{source}]({source}) | {entry['demo']} | "
+                             f"[截图](../../docs/examples/{category}.md#{entry['control'].lower()}) |\n")
         files[examples / category / "README.md"] = "".join(directory)
         section = [f"# {title}示例与完整代码\n", "[返回学习路线](README.md)\n"]
         for entry in group:
@@ -69,6 +83,14 @@ def render(root):
                 section.append(f"**注意事项**：{entry['notes']}\n")
             section.append("全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。"
                            "未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。\n")
+            capture = captures[entry["control"]]
+            section.append("### 实际运行效果\n")
+            section.append(f"截图环境：Qt {capture['qt_version']} / {capture['platform']} / "
+                           f"{capture['style']}，字体 {capture['font']}。\n")
+            for image in capture["images"]:
+                label = "示例页面" if image["kind"] == "page" else "展开的菜单或对话框"
+                section.append(f"**{label}**：{image['caption']}\n")
+                section.append(f"![{entry['control']} {label}]({image['file']})\n")
             for key, caption in (("header", "头文件"), ("source", "实现文件")):
                 relative = entry[key]
                 source = examples / relative
@@ -87,15 +109,37 @@ def render(root):
                  "- 目标板的字体、窗口管理、文件选择、浮动面板和剪贴板效果需要上板确认。\n",
                  "验证状态见 [开发记录](../2026-11-23-11-剩余控件分类示例.md)。\n"]
     files[root / "docs/examples/README.md"] = "\n".join(overview)
+    gallery = ["# 全部示例运行效果\n", "[返回学习路线](README.md) · [截图生成说明](screenshots.md)\n",
+               "52 个示例均由实际 Qt 程序运行后捕获。点击控件名称阅读用途、操作、弹窗截图和完整代码。\n"]
+    for category, title in categories.items():
+        group = [entry for entry in entries if entry["category"] == category]
+        gallery.append(f"## {title}\n")
+        cells = []
+        for entry in group:
+            image = captures[entry["control"]]["images"][0]
+            cells.append(f"[{entry['control']}]({category}.md#{entry['control'].lower()})<br>"
+                         f"![{entry['control']} 运行截图]({image['file']})")
+        if len(cells) % 2:
+            cells.append(" ")
+        gallery.append("| 示例 | 示例 |\n| --- | --- |\n"
+                       + "\n".join(f"| {cells[index]} | {cells[index + 1]} |"
+                                   for index in range(0, len(cells), 2)) + "\n")
+    files[root / "docs/examples/gallery.md"] = "\n".join(gallery)
     files[examples / "README.md"] = ("# Qt Widgets 分类参考示例\n\n"
         "独立程序 `widget_examples`，覆盖原控件速查中未标记的 52 个类。每个示例各有一个 `.h` 和一个 `.cpp`，按类型放在本目录子文件夹。\n\n"
-        "[学习路线、功能索引和完整代码教程](../docs/examples/README.md)\n\n"
+        "[学习路线、运行截图和完整代码教程](../docs/examples/README.md) · "
+        "[全部效果图](../docs/examples/gallery.md)\n\n"
         "| 分类目录 | 示例数量 |\n| --- | --- |\n" + "".join(category_links) + "\n"
         "```bash\ncmake --preset qt6-desktop\ncmake --build build/qt6 --target widget_examples --parallel 4\n./build/qt6/examples/widget_examples\n```\n\n"
         "源码清单显式写在 `CMakeLists.txt`；`catalog.json` 保存用途、常用 API 和练习说明，"
         "不在运行时加载。`exampleswindow.cpp` 注册页面，`main.cpp` 启动浏览器。\n\n"
-        "文档代码直接读取实际文件。修改代码或目录说明后运行：\n\n"
-        "```bash\npython3 examples/tools/render_docs.py\npython3 examples/tools/render_docs.py --check\n```\n\n"
+        "每个控件的教程都包含实际运行截图；菜单和对话框另附展开后的界面。"
+        "文档代码直接读取实际文件，截图来自运行中的 QWidget。修改 demo 后，先构建再更新图片与文档：\n\n"
+        "```bash\ncmake --build build/qt6 --target widget_examples --parallel 4\n"
+        "python3 examples/tools/capture_screenshots.py --binary build/qt6/examples/widget_examples\n"
+        "python3 examples/tools/render_docs.py\npython3 examples/tools/render_docs.py --check\n```\n\n"
+        "截图生成使用 Qt offscreen 平台，不需要打开桌面窗口。"
+        "[完整截图说明](../docs/examples/screenshots.md)包含 Qt 5 命令及检查方式。\n\n"
         "已有 demo 保留在 `demos/`。✅ 表示已有示例可参考，不表示已经学完；建议依次操作、修改并独立复写。\n")
     return files
 
@@ -107,7 +151,12 @@ def main():
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     stale = []
-    for path, text in render(root).items():
+    try:
+        documents = render(root)
+    except (OSError, ValueError, KeyError) as error:
+        print(f"无法同步文档：{error}")
+        return 1
+    for path, text in documents.items():
         if args.check:
             if not path.exists() or path.read_text(encoding="utf-8") != text:
                 stale.append(str(path.relative_to(root)))
@@ -117,7 +166,7 @@ def main():
     if stale:
         print("文档需要同步：" + "、".join(stale))
         return 1
-    print("示例文档与源码一致。" if args.check else "已同步学习路线、分类目录说明和 8 篇教程。")
+    print("示例文档、截图和源码一致。" if args.check else "已同步学习路线、效果图总览、分类目录说明和 8 篇教程。")
     return 0
 
 

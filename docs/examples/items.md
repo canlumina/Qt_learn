@@ -16,6 +16,14 @@
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：选中第二个通道，底部标签回显当前选中项。
+
+![QListWidget 示例页面](images/items/listwidgetexample.png)
+
 ### 头文件：`examples/items/listwidgetexample.h`
 
 ```cpp
@@ -105,6 +113,14 @@ ListWidgetExample::ListWidgetExample(QWidget *parent)
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QTableWidget 示例页面](images/items/tablewidgetexample.png)
+
 ### 头文件：`examples/items/tablewidgetexample.h`
 
 ```cpp
@@ -183,6 +199,14 @@ TableWidgetExample::TableWidgetExample(QWidget *parent)
 **操作步骤**：展开和折叠分组，点击不同子项。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QTreeWidget 示例页面](images/items/treewidgetexample.png)
 
 ### 头文件：`examples/items/treewidgetexample.h`
 
@@ -264,6 +288,14 @@ TreeWidgetExample::TreeWidgetExample(QWidget *parent)
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QListView 示例页面](images/items/listviewexample.png)
+
 ### 头文件：`examples/items/listviewexample.h`
 
 ```cpp
@@ -341,6 +373,14 @@ ListViewExample::ListViewExample(QWidget *parent)
 **注意事项**：代理索引不等于源模型索引；回写源数据时使用 mapToSource()。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QTableView 示例页面](images/items/tableviewexample.png)
 
 ### 头文件：`examples/items/tableviewexample.h`
 
@@ -429,6 +469,14 @@ TableViewExample::TableViewExample(QWidget *parent)
 **注意事项**：QStandardItem 由模型或父条目拥有，不要把同一个条目加入多个模型。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QTreeView 示例页面](images/items/treeviewexample.png)
 
 ### 头文件：`examples/items/treeviewexample.h`
 

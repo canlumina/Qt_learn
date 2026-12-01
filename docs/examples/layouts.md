@@ -16,6 +16,14 @@
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QVBoxLayout 示例页面](images/layouts/vboxlayoutexample.png)
+
 ### 头文件：`examples/layouts/vboxlayoutexample.h`
 
 ```cpp
@@ -81,6 +89,14 @@ VBoxLayoutExample::VBoxLayoutExample(QWidget *parent)
 **操作步骤**：调整窗口宽度；输入框占据剩余空间，按钮尺寸保持合理。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QHBoxLayout 示例页面](images/layouts/hboxlayoutexample.png)
 
 ### 头文件：`examples/layouts/hboxlayoutexample.h`
 
@@ -155,6 +171,14 @@ HBoxLayoutExample::HBoxLayoutExample(QWidget *parent)
 **操作步骤**：输入各通道值，缩放窗口观察列宽。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QGridLayout 示例页面](images/layouts/gridlayoutexample.png)
 
 ### 头文件：`examples/layouts/gridlayoutexample.h`
 
@@ -231,6 +255,14 @@ GridLayoutExample::GridLayoutExample(QWidget *parent)
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QFormLayout 示例页面](images/layouts/formlayoutexample.png)
+
 ### 头文件：`examples/layouts/formlayoutexample.h`
 
 ```cpp
@@ -305,6 +337,14 @@ FormLayoutExample::FormLayoutExample(QWidget *parent)
 **注意事项**：布局不是 QWidget，不能当作页面传给 addWidget；先给 QWidget 设置布局。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QStackedLayout 示例页面](images/layouts/stackedlayoutexample.png)
 
 ### 头文件：`examples/layouts/stackedlayoutexample.h`
 
@@ -381,6 +421,14 @@ StackedLayoutExample::StackedLayoutExample(QWidget *parent)
 **操作步骤**：拉宽窗口，观察取消和应用按钮保持在右边。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QSpacerItem 示例页面](images/layouts/spaceritemexample.png)
 
 ### 头文件：`examples/layouts/spaceritemexample.h`
 

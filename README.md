@@ -31,7 +31,7 @@ CMake Tools 的配置预设和构建预设均建议选择 `qt6-local`。
 
 ## 示例目录
 
-- `examples/`：剩余 52 个不同类的独立参考示例，每类一对 `.h/.cpp`，运行目标为 `widget_examples`；[建议学习路线与完整代码教程](docs/examples/README.md)。
+- `examples/`：剩余 52 个不同类的独立参考示例，每类一对 `.h/.cpp`，运行目标为 `widget_examples`；[建议学习路线、运行截图与完整代码教程](docs/examples/README.md)，也可直接[浏览全部效果图](docs/examples/gallery.md)。
 
 - `demos/buttons/`：QPushButton、QRadioButton、QCheckBox、QCommandLinkButton、QDialogButtonBox。
 - `demos/inputs/`：QComboBox、QLineEdit、QSpinBox、QTextEdit、QPlainTextEdit；后续的输入控件也放这里，新增方法见 [目录说明](demos/inputs/README.md)。
@@ -43,7 +43,9 @@ CMake Tools 的配置预设和构建预设均建议选择 `qt6-local`。
 
 ## 学习文档
 
-- [剩余控件学习路线与示例教程](docs/examples/README.md)：用途、常用方式、操作步骤，以及全部 `.h/.cpp` 代码。
+- [剩余控件学习路线与示例教程](docs/examples/README.md)：用途、常用方式、操作步骤、实际运行截图，以及全部 `.h/.cpp` 代码。
+- [全部示例效果图](docs/examples/gallery.md)：按八个分类浏览 52 个示例的运行界面；[截图更新方法](docs/examples/screenshots.md)。
+- [示例运行截图与文档同步开发记录](docs/2026-12-01-26-examples运行截图与文档同步.md)。
 - [分类示例库开发记录](docs/2026-11-23-11-剩余控件分类示例.md)：覆盖范围和验证结果。
 
 - [Qt Widgets 基本控件速查](docs/Qt基本控件速查.md)：按分类整理的控件说明，带学习进度标记

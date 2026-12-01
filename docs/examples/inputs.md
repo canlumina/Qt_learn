@@ -18,6 +18,14 @@
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QDoubleSpinBox 示例页面](images/inputs/doublespinboxexample.png)
+
 ### 头文件：`examples/inputs/doublespinboxexample.h`
 
 ```cpp
@@ -91,6 +99,14 @@ DoubleSpinBoxExample::DoubleSpinBoxExample(QWidget *parent)
 **注意事项**：这是独立参考页，不改动 demos/inputs/ 中正在编写的同类练习。限制 block 数会禁用撤销/重做，适合滚动日志。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：点击三次“追加日志”后的运行界面，日志由示例原有信号槽生成。
+
+![QPlainTextEdit 示例页面](images/inputs/plaintexteditexample.png)
 
 ### 头文件：`examples/inputs/plaintexteditexample.h`
 
@@ -173,6 +189,14 @@ PlainTextEditExample::PlainTextEditExample(QWidget *parent)
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：将滑块调整到 72，数值框通过原有双向连接同步为 72%。
+
+![QSlider 示例页面](images/inputs/sliderexample.png)
+
 ### 头文件：`examples/inputs/sliderexample.h`
 
 ```cpp
@@ -247,6 +271,14 @@ SliderExample::SliderExample(QWidget *parent)
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QDateEdit 示例页面](images/inputs/dateeditexample.png)
+
 ### 头文件：`examples/inputs/dateeditexample.h`
 
 ```cpp
@@ -319,6 +351,14 @@ DateEditExample::DateEditExample(QWidget *parent)
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QTimeEdit 示例页面](images/inputs/timeeditexample.png)
+
 ### 头文件：`examples/inputs/timeeditexample.h`
 
 ```cpp
@@ -389,6 +429,14 @@ TimeEditExample::TimeEditExample(QWidget *parent)
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QDateTimeEdit 示例页面](images/inputs/datetimeeditexample.png)
+
 ### 头文件：`examples/inputs/datetimeeditexample.h`
 
 ```cpp
@@ -457,6 +505,14 @@ DateTimeEditExample::DateTimeEditExample(QWidget *parent)
 **操作步骤**：拖动旋钮或使用方向键，观察数值变化。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QDial 示例页面](images/inputs/dialexample.png)
 
 ### 头文件：`examples/inputs/dialexample.h`
 
@@ -528,6 +584,14 @@ DialExample::DialExample(QWidget *parent)
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QScrollBar 示例页面](images/inputs/scrollbarexample.png)
+
 ### 头文件：`examples/inputs/scrollbarexample.h`
 
 ```cpp
@@ -596,6 +660,14 @@ ScrollBarExample::ScrollBarExample(QWidget *parent)
 **操作步骤**：选不同字体，观察中英文预览；可用字体取决于系统安装。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QFontComboBox 示例页面](images/inputs/fontcomboboxexample.png)
 
 ### 头文件：`examples/inputs/fontcomboboxexample.h`
 
@@ -672,6 +744,14 @@ FontComboBoxExample::FontComboBoxExample(QWidget *parent)
 **注意事项**：快捷键可能与窗口或系统绑定冲突，正式设置界面应检查冲突。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QKeySequenceEdit 示例页面](images/inputs/keysequenceeditexample.png)
 
 ### 头文件：`examples/inputs/keysequenceeditexample.h`
 

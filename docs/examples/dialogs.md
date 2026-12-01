@@ -18,6 +18,18 @@
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QMessageBox 示例页面](images/dialogs/messageboxexample.png)
+
+**展开的菜单或对话框**：展开后的实际菜单或对话框（单独抓取弹窗内容，不含系统标题栏）。
+
+![QMessageBox 展开的菜单或对话框](images/dialogs/messageboxexample-popup.png)
+
 ### 头文件：`examples/dialogs/messageboxexample.h`
 
 ```cpp
@@ -89,6 +101,18 @@ MessageBoxExample::MessageBoxExample(QWidget *parent)
 **注意事项**：选择保存路径与实际保存是两步；真实保存还应检查权限、写入结果并考虑 QSaveFile。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QFileDialog 示例页面](images/dialogs/filedialogexample.png)
+
+**展开的菜单或对话框**：展开后的实际菜单或对话框（单独抓取弹窗内容，不含系统标题栏）。
+
+![QFileDialog 展开的菜单或对话框](images/dialogs/filedialogexample-popup.png)
 
 ### 头文件：`examples/dialogs/filedialogexample.h`
 
@@ -181,6 +205,18 @@ FileDialogExample::FileDialogExample(QWidget *parent)
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QDialog 示例页面](images/dialogs/dialogexample.png)
+
+**展开的菜单或对话框**：展开后的实际菜单或对话框（单独抓取弹窗内容，不含系统标题栏）。
+
+![QDialog 展开的菜单或对话框](images/dialogs/dialogexample-popup.png)
+
 ### 头文件：`examples/dialogs/dialogexample.h`
 
 ```cpp
@@ -262,6 +298,18 @@ DialogExample::DialogExample(QWidget *parent)
 **操作步骤**：尝试空名称、有效名称、取消，再输入次数。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QInputDialog 示例页面](images/dialogs/inputdialogexample.png)
+
+**展开的菜单或对话框**：展开后的实际菜单或对话框（单独抓取弹窗内容，不含系统标题栏）。
+
+![QInputDialog 展开的菜单或对话框](images/dialogs/inputdialogexample-popup.png)
 
 ### 头文件：`examples/dialogs/inputdialogexample.h`
 
@@ -345,6 +393,18 @@ InputDialogExample::InputDialogExample(QWidget *parent)
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QColorDialog 示例页面](images/dialogs/colordialogexample.png)
+
+**展开的菜单或对话框**：展开后的实际菜单或对话框（单独抓取弹窗内容，不含系统标题栏）。
+
+![QColorDialog 展开的菜单或对话框](images/dialogs/colordialogexample-popup.png)
+
 ### 头文件：`examples/dialogs/colordialogexample.h`
 
 ```cpp
@@ -422,6 +482,18 @@ ColorDialogExample::ColorDialogExample(QWidget *parent)
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
 
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QFontDialog 示例页面](images/dialogs/fontdialogexample.png)
+
+**展开的菜单或对话框**：展开后的实际菜单或对话框（单独抓取弹窗内容，不含系统标题栏）。
+
+![QFontDialog 展开的菜单或对话框](images/dialogs/fontdialogexample-popup.png)
+
 ### 头文件：`examples/dialogs/fontdialogexample.h`
 
 ```cpp
@@ -497,6 +569,18 @@ FontDialogExample::FontDialogExample(QWidget *parent)
 **注意事项**：真实任务取消需要通知工作线程协作退出；隐藏对话框本身不会停止后台工作。
 
 全部示例在 GUI 线程操作控件；QObject 子对象由父对象释放。未出现显式资源释放代码时，仍应检查模型、场景、布局项和对话框的所有权。
+
+### 实际运行效果
+
+截图环境：Qt 5.15.2 / offscreen / fusion，字体 Noto Sans CJK SC。
+
+**示例页面**：示例启动后的实际运行界面。
+
+![QProgressDialog 示例页面](images/dialogs/progressdialogexample.png)
+
+**展开的菜单或对话框**：展开后的实际菜单或对话框（单独抓取弹窗内容，不含系统标题栏）。
+
+![QProgressDialog 展开的菜单或对话框](images/dialogs/progressdialogexample-popup.png)
 
 ### 头文件：`examples/dialogs/progressdialogexample.h`
 

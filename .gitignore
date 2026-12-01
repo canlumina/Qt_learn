@@ -55,6 +55,8 @@ CMakeUserPresets.json
 
 # 缓存、日志及编辑器临时文件
 .cache/
+__pycache__/
+*.pyc
 *.log
 *.tmp
 *.swp

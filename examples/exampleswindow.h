@@ -18,6 +18,14 @@ public:
      */
     explicit ExamplesWindow(QWidget *parent = nullptr);
 
+    /**
+     * @brief 按控件名称打开示例，供命令行定位及文档截图使用
+     * @param control 控件名称，须与注册表中的名称完全一致，例如 QSlider
+     * @return 当前示例页面；名称不存在时返回 nullptr，不改变当前选择
+     * @note 仅在 GUI 线程调用；返回的页面仍由浏览器管理，调用方不得释放。
+     */
+    QWidget *openExample(const QString &control);
+
 private slots:
     /**
      * @brief 显示选定的控件练习页
