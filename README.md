@@ -37,7 +37,7 @@ CMake Tools 的配置预设和构建预设均建议选择 `qt6-local`。
 - `demos/inputs/`：QComboBox、QLineEdit、QSpinBox、QTextEdit、QPlainTextEdit；后续的输入控件也放这里，新增方法见 [目录说明](demos/inputs/README.md)。
 - `demos/layouts/`：QVBoxLayout、QHBoxLayout、QGridLayout、QFormLayout，练习纵向/横向排列、网格定位与跨列、表单换行、控件伸缩及输入回显；新增方法见 [目录说明](demos/layouts/README.md)。
 - `demos/display/`：QLabel、QProgressBar、QGraphicsView、QFrame，练习文字与图片显示、模拟进度、图形交互、带边框容器与水平分隔线；新增方法见 [目录说明](demos/display/README.md)。
-- `demos/containers/`：QWidget、QGroupBox、QTabWidget、QStackedWidget、QDockWidget，练习参数区域整体启用或禁用、独立单选分组、可勾选分组框、选项卡分页、列表导航与日志面板停靠及显示切换；新增方法见 [目录说明](demos/containers/README.md)。
+- `demos/containers/`：QWidget、QGroupBox、QTabWidget、QStackedWidget、QDockWidget、QMdiArea，练习参数区域整体启用或禁用、独立单选分组、可勾选分组框、选项卡分页、列表导航、日志面板停靠及显示切换，以及多文档子窗口的新建、平铺与层叠；新增方法见 [目录说明](demos/containers/README.md)。
 
 各示例保持独立的 `.h/.cpp`，构建文件中显式列出源码，主窗口通过 `addDemo()` 注册页面。历史学习日志中的 `demos/xxx` 路径现已迁移为 `demos/buttons/xxx`。
 
@@ -73,3 +73,4 @@ CMake Tools 的配置预设和构建预设均建议选择 `qt6-local`。
 - [QTabWidget：选项卡配置与当前页回显](docs/2026-11-29-23-QTabWidget选项卡与页面切换.md)
 - [QStackedWidget：导航列表切换概览与参数页](docs/2026-11-29-24-QStackedWidget导航与页面切换.md)
 - [QDockWidget：日志面板停靠与显示切换](docs/2026-11-29-25-QDockWidget停靠与显示切换.md)
+- [QMdiArea：临时文档子窗口的新建、平铺与层叠](docs/2026-12-01-27-QMdiArea多文档与窗口排列.md)

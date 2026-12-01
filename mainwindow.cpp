@@ -24,6 +24,7 @@
 #include "demos/containers/tabwidget.h"
 #include "demos/containers/stackwidget.h"
 #include "demos/containers/dockwidget.h"
+#include "demos/containers/mdiarea.h"
 
 #include <QHBoxLayout>
 #include <QListWidget>
@@ -85,6 +86,7 @@ MainWindow::MainWindow(QWidget *parent)
     addDemo("QTabWidget", new TabWidget(this));
     addDemo("QStackedWidget", new StackWidget(this));
     addDemo("QDockWidget", new DockWidget(this));
+    addDemo("QMdiArea", new MdiArea(this));
 
     listWidget->setCurrentRow(0);
 }

@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "captured_at_utc": "2026-12-01T03:45:37.729984+00:00",
+  "captured_at_utc": "2026-12-01T05:14:25.395462+00:00",
   "method": "运行 widget_examples，使用 QWidget::grab() 捕获页面及实际弹窗",
   "sources": {
-    "CMakeLists.txt": "c69ea13ec3937284ebf0674b3ea3c7c7327d87fe7a5a1a02cda559a018988f5f",
+    "CMakeLists.txt": "bfc346f2ecb5e0909046ee51760c38674365d9bbcb0d3abb3ce51fa527863c7c",
     "examples/CMakeLists.txt": "01feeab56d75e329e36cfde3c1c7ebdbda225fd70274cf31010b6f12e80cd1a1",
     "examples/buttons/toolbuttonexample.cpp": "593b4d28b0945cdfdd461f71f06fc4fe6027d963e018649250ae1b536b7847c5",
     "examples/buttons/toolbuttonexample.h": "161d993cea9f84d1f80253f92d4612a5c2af63290c453d55293590d7581afc9e",
@@ -170,7 +170,7 @@
           "height": 638,
           "kind": "page",
           "width": 858,
-          "sha256": "ce45bb8cbf3b9179062fe137353ce6c2c48b52a3707760a51c756602c020e2bb"
+          "sha256": "78eb6c07ee6c15917203678d29b2ae9582266f80def8d108bf62da4122265b98"
         }
       ],
       "platform": "offscreen",
@@ -238,7 +238,7 @@
           "height": 638,
           "kind": "page",
           "width": 858,
-          "sha256": "1f7f90bc72013d5d3d76ff6091e1beb9ad244b896297d943fdd315761c49147d"
+          "sha256": "f388e8978c017698bff547698d7e9fd64959425e9f826647865cb9319c5a06ee"
         }
       ],
       "platform": "offscreen",
@@ -958,7 +958,7 @@
           "height": 480,
           "kind": "popup",
           "width": 760,
-          "sha256": "3c997859aeea711a581a717cb606848fbec7c256b8eb2fc2b70d3d5328245ea8"
+          "sha256": "0d3ce5c57bfc44556222a24b21e74387ef2800f10347f5346af305c426d9836c"
         }
       ],
       "platform": "offscreen",
@@ -1083,7 +1083,7 @@
           "height": 116,
           "kind": "popup",
           "width": 200,
-          "sha256": "f9319aac7b6e628bdf8ff09865fdd4ebde96270d09eefcd642be2e969432205f"
+          "sha256": "ef095fc5d35529a1db2fee8f2302d67765f7d2893ee7d61e3302914a060f8fb2"
         }
       ],
       "platform": "offscreen",

@@ -98,6 +98,8 @@ add_executable(learn
     demos/containers/stackwidget.h
     demos/containers/dockwidget.cpp
     demos/containers/dockwidget.h
+    demos/containers/mdiarea.cpp
+    demos/containers/mdiarea.h
 )
 
 target_link_libraries(learn
