@@ -109,13 +109,7 @@ target_link_libraries(learn
 )
 
 # 分类参考示例独立构建，便于逐个学习，继续保留原 learn 练习程序。
-add_subdirectory(examples)
-
-# 进阶项目独立目标；可关闭或按依赖情况跳过网络、数据库和多媒体页面。
-option(LEARN_BUILD_ADVANCED "Build advanced learning projects" ON)
-if(LEARN_BUILD_ADVANCED)
-    add_subdirectory(advanced)
-endif()
+add_subdirectory(examples/basic)
 
 install(TARGETS learn
     BUNDLE  DESTINATION .

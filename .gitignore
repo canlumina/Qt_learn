@@ -3,6 +3,8 @@
 /build-*/
 /cmake-build-*/
 /out/
+/examples/advanced/*/*/build/
+/examples/advanced/*/*/build-*/
 
 # CMake / Ninja 在源码目录构建时生成的文件
 CMakeFiles/
